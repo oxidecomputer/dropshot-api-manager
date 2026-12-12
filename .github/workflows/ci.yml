@@ -21,10 +21,10 @@ jobs:
           # We need to fetch the entire history so clippy can run the
           # e2e-example/client build script.
           fetch-depth: 0
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         with:
           components: rustfmt, clippy
-      - uses: taiki-e/install-action@just
+      - uses: taiki-e/install-action@b6ef0147e745537dc9052281bd393418059180c2 # just
       - uses: Swatinem/rust-cache@98c8021b550208e191a6a3145459bfc9fb29c4c0 # v2.8.0
         with:
           key: partition-${{ matrix.partition }}
@@ -54,14 +54,14 @@ jobs:
           # We need to fetch the entire history so the tests can run merge-base
           # operations.
           fetch-depth: 0
-      - uses: dtolnay/rust-toolchain@master
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: ${{ matrix.rust-version }}
       - uses: Swatinem/rust-cache@98c8021b550208e191a6a3145459bfc9fb29c4c0 # v2.8.0
         with:
           key: partition-${{ matrix.partition }}
-      - uses: taiki-e/install-action@nextest
-      - uses: taiki-e/install-action@v2
+      - uses: taiki-e/install-action@51c268ee29348c1f87ff4ce6500d09caad05a999 # nextest
+      - uses: taiki-e/install-action@6b1983e84476c97f6b18dcdbcd440e2c7b9cb579 # v2
         with:
           tool: jj-cli
       - name: Build
